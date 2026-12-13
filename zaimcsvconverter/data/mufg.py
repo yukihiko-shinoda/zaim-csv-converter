@@ -2,6 +2,7 @@
 """MUFG CSV Data model."""
 
 from enum import Enum
+from enum import StrEnum
 
 from pydantic.dataclasses import dataclass
 from pydantictypes.string_to_datetime import StringSlashToDateTime
@@ -10,7 +11,7 @@ from pydantictypes.string_with_comma_to_optional_int import StrictStringWithComm
 from zaimcsvconverter.first_form_normalizer import CsvRowData
 
 
-class CashFlowKind(str, Enum):
+class CashFlowKind(StrEnum):
     """This class implements constant of cash flow kind in MUFG CSV."""
 
     INCOME = "入金"

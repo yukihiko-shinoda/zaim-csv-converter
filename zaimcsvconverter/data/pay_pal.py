@@ -2,7 +2,7 @@
 """PayPal CSV Data model."""
 
 from dataclasses import field
-from enum import Enum
+from enum import StrEnum
 from typing import ClassVar
 
 from pydantic.dataclasses import dataclass
@@ -11,7 +11,7 @@ from pydantictypes.string_to_datetime import StringSlashToDateTime
 from zaimcsvconverter.first_form_normalizer import CsvRowData
 
 
-class Status(str, Enum):
+class Status(StrEnum):
     """This class implements constant of status in PayPal CSV."""
 
     COMPLETED = "完了"
@@ -28,7 +28,7 @@ class Status(str, Enum):
     # CANCELED
 
 
-class BalanceImpact(str, Enum):
+class BalanceImpact(StrEnum):
     """This class implements constant of balance impact in PayPal CSV."""
 
     CREDIT = "入金"
@@ -36,11 +36,11 @@ class BalanceImpact(str, Enum):
     MEMO = "備考"
 
 
-class TIMEZONE(str, Enum):
+class TIMEZONE(StrEnum):
     JST = "JST"
 
 
-class CURRENCY(str, Enum):
+class CURRENCY(StrEnum):
     JPY = "JPY"
 
 
