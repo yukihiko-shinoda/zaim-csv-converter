@@ -32,8 +32,10 @@ class TestGoldPointCardPlusRow:
                 "Amazon Japan G.K.",
                 True,
             ),
-            # Since アマゾン注文履歴フィルタ doesn't suppport return
-            # see: https://github.com/furyutei/amzOrderHistoryFilter/blob/30ff80c6ea5194ec4b9ede986e30b80cbdd21355/src/js/amzOrderHistoryFilter.user.js#L4157 pylint: disable=line-too-long
+            # Since アマゾン注文履歴フィルタ doesn't support return:
+            # - amzOrderHistoryFilter/src/js/amzOrderHistoryFilter.user.js
+            #   at 30ff80c6ea5194ec4b9ede986e30b80cbdd21355 · furyutei/amzOrderHistoryFilter
+            #   https://github.com/furyutei/amzOrderHistoryFilter/blob/30ff80c6ea5194ec4b9ede986e30b80cbdd21355/src/js/amzOrderHistoryFilter.user.js#L4157
             (
                 InstanceResource.ROW_DATA_GOLD_POINT_CARD_PLUS_AMAZON_CO_JP_RETURN,
                 # Reason: Time is not used in this process.

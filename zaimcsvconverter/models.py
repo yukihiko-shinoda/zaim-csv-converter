@@ -115,7 +115,7 @@ class ConvertTableRecordMixin(Generic[TypeVarBase, TypeVarConvertTableRowData]):
     # - Mixin and Custom Base Classes — SQLAlchemy 1.3 Documentation
     #   https://docs.sqlalchemy.org/en/13/orm/extensions/declarative/mixins.html
     # pylint: disable=no-self-argument
-    def __tablename__(cls) -> Mapped[str]:  # noqa: N805
+    def __tablename__(cls) -> Mapped[str]:
         class_name = cls.__class__.__name__
         return mapped_column(str(Inflector().pluralize(class_name.lower())))
 
