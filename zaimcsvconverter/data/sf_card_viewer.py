@@ -1,7 +1,7 @@
 # Copyright (c) 2018 Yukihiko Shinoda
 """SF Card Viewer CSV Data model."""
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic.dataclasses import dataclass
 from pydantictypes.string_to_datetime import StringSlashToDateTime
@@ -10,7 +10,7 @@ from zaimcsvconverter.first_form_normalizer import CsvRowData
 
 
 # Reason: This implement depends on design of CSV. pylint: disable=too-many-instance-attributes
-class Note(str, Enum):
+class Note(StrEnum):
     """This class implements constant of note in SF Card Viewer CSV."""
 
     EMPTY = ""

@@ -1,7 +1,7 @@
 # Copyright (c) 2018 Yukihiko Shinoda
 """Mobile Suica CSV Data model."""
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic.dataclasses import dataclass
 from pydantictypes.string_to_datetime import StringSlashMonthDayOnlyToDatetime
@@ -12,7 +12,7 @@ from zaimcsvconverter.first_form_normalizer import CsvRowData
 
 
 # Reason: This implement depends on design of CSV. pylint: disable=too-many-instance-attributes
-class Kind1(str, Enum):
+class Kind1(StrEnum):
     """This class implements constant of kind 1 in Mobile Suica CSV."""
 
     SALES_GOODS = "物販"
@@ -31,7 +31,7 @@ class Kind1(str, Enum):
     SETTLE = "精"
 
 
-class Kind2(str, Enum):
+class Kind2(StrEnum):
     """This class implements constant of kind 1 in Mobile Suica CSV."""
 
     EMPTY = ""

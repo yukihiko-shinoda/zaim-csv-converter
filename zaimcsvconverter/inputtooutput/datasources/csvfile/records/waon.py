@@ -67,7 +67,7 @@ class WaonChargeRow(WaonStoreRow):
     @property
     def charge_kind(self) -> ChargeKind:
         if self._charge_kind == ChargeKind.NULL:
-            msg = f'Charge kind on charge row is not allowed "{ChargeKind.NULL.value}".'
+            msg = f"Charge kind on charge row is not allowed {ChargeKind.NULL.value!r}."
             raise ValueError(msg)
         return self._charge_kind
 

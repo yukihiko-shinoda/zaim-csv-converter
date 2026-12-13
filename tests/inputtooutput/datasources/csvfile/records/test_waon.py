@@ -114,7 +114,7 @@ class TestWaonChargeRow:
     @pytest.mark.usefixtures("_yaml_config_load", "database_session_with_schema")
     def test_charge_kind_fail() -> None:
         """Property should raise ValueError when charge kind is null on WAON charge row."""
-        with pytest.raises(ValueError, match=r"Charge\skind\son\scharge\srow\sis\snot\sallowed\s\"\-\"\."):
+        with pytest.raises(ValueError, match=r"Charge\skind\son\scharge\srow\sis\snot\sallowed\s'\-'\."):
             # pylint: disable=expression-not-assigned
             # noinspection PyStatementEffect
             WaonChargeRow(  # noqa: B018

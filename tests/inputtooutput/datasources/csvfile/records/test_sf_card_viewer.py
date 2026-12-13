@@ -94,7 +94,8 @@ class TestSFCardViewerExitByWindowRow:
     @pytest.mark.usefixtures("_yaml_config_load", "database_session_stores_sf_card_viewer")
     def test_create_fail() -> None:
         """Method should raise ValueError when note is not defined."""
-        # - The key: `loc` of ValidationError should be not index but property name even if instantiate dataclass without kwarg? · Issue #9140 · pydantic/pydantic  # pylint: disable=line-too-long
+        # - The key: `loc` of ValidationError should be not index but property name
+        #   even if instantiate dataclass without kwarg? · Issue #9140 · pydantic/pydantic
         #   https://github.com/pydantic/pydantic/issues/9140
         index_note = 9
         with pytest.raises(ValidationError) as excinfo:

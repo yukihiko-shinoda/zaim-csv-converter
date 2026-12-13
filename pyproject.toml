@@ -1,44 +1,42 @@
 [dependency-groups]
 dev = [
-    "exceptiongroup; python_version <= '3.10'",
-    "factory_boy",
-    "fixturefilehandler",
-    "invokelint[basic]>=0.23.0",
-    # Currently, migration steps is difficult
-    "pydantic>=2.14.4",
-    "pytest-resource-path",
-    "pyvelocity",
-    "returns",
-    "typing-extensions; python_version <= '3.10'",
+  "factory_boy",
+  "fixturefilehandler",
+  "invokelint[basic]>=0.23.0",
+  # Currently, migration steps is difficult
+  "pydantic>=2.14.4",
+  "pytest-resource-path",
+  "pyvelocity",
+  "returns",
 ]
 
 [project]
 name = "zaimcsvconverter"
 version = "0.1.0"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {file = "LICENSE"}
 authors = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 maintainers = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 dependencies = [
-    # To collect error when validate input record
-    "errorcollector",
-    # To read Kami CSV
-    "godslayer",
-    # To generate table name by model class name
-    "inflector",
-    # To uniquify undefined content errors
-    "numpy",
-    # To normalize CSV data to Pydantic model
-    "pydantictypes",
-    # To manage stores and items by database (now using SQLite)
-    "sqlalchemy",
-    # To read yaml file as config
-    "yamldataclassconfig",
+  # To collect error when validate input record, and to report them as ExceptionGroup
+  "errorcollector>=2.0.0",
+  # To read Kami CSV
+  "godslayer",
+  # To generate table name by model class name
+  "inflector",
+  # To uniquify undefined content errors
+  "numpy",
+  # To normalize CSV data to Pydantic model
+  "pydantictypes",
+  # To manage stores and items by database (now using SQLite)
+  "sqlalchemy",
+  # To read yaml file as config
+  "yamldataclassconfig",
 ]
 
 [tool.setuptools.packages.find]
@@ -49,13 +47,13 @@ skips = ["tests/*.py"]
 
 [tool.coverage.report]
 exclude_also = [
-    # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
-    #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
-    "if TYPE_CHECKING:",
-    # Pylint will detect instead:
-    # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
-    #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
-    "raise NotImplementedError",
+  # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
+  #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
+  "if TYPE_CHECKING:",
+  # Pylint will detect instead:
+  # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
+  #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
+  "raise NotImplementedError",
 ]
 
 [tool.coverage.run]
@@ -66,13 +64,19 @@ recursive = true
 # For compatibility with Black
 # - How to Configure docformatter — docformatter 1.7.5 documentation
 #   https://docformatter.readthedocs.io/en/stable/configuration.html#a-note-on-options-to-control-styles
-pre_summary_space = true
+black = true
 wrap-descriptions = 119
 wrap-summaries = 119
 
 [tool.flake8]
-# @see https://github.com/psf/black/blob/master/README.md#line-length
-max_line_length = 108
+# Since flake8-bugbear B950 reports lines which exceed max_line_length by more than 10%,
+# 109 allows lines up to 119 characters, as same as Ruff's line-length.
+# @see https://github.com/PyCQA/flake8-bugbear#opinionated-warnings
+max_line_length = 109
+extend_select = [
+  # Opinionated warnings of flake8-bugbear are disabled by default, includes B950 (line too long).
+  "B9",
+]
 extend_ignore = [
   # For compatibility with Black:
   # - Using Black with other tools - Black 25.1.0 documentation
@@ -85,6 +89,18 @@ extend_ignore = [
   # Cohesion may be in experimental.
   "H601",
 ]
+# Since the option replaces the default, "classmethod" is also required.
+classmethod-decorators = [
+  "classmethod",
+  # Reason: SQLAlchemy calls the method decorated by declared_attr with the class, not the instance:
+  # - ORM Mapping API — SQLAlchemy 2.0 Documentation
+  #   https://docs.sqlalchemy.org/en/20/orm/mapping_api.html#sqlalchemy.orm.declared_attr
+  # - PyCQA/flake8-bugbear: A plugin for Flake8 finding likely bugs and design problems in your program.
+  #   https://github.com/PyCQA/flake8-bugbear#configuration
+  "declared_attr",
+]
+# Since Claude Code's sandbox denies Unix socket which multiprocessing requires, parallel jobs raise PermissionError.
+jobs = 1
 statistics = true
 show_source = true
 exclude = [
@@ -100,22 +116,19 @@ plugins = [
 
 [[tool.mypy.overrides]]
 module = [
-    "factory",
-    "inflector",
+  "factory",
+  "inflector",
 ]
 ignore_missing_imports = true
 
 [tool.pylint]
 disable = [
-    # We check line length by flake8-bugbear B950.
-    "line-too-long",
+  # We check line length by flake8-bugbear B950.
+  "line-too-long",
 ]
 
 [tool.pylint.basic]
 docstring-min-length = "7"
-
-[tool.pylint.format]
-max-line-length = 119
 
 [tool.pylint.options]
 # Since this rule against single responsibility principle.
@@ -128,52 +141,60 @@ log_cli = true
 log_cli_level = "DEBUG"
 log_format = "%(asctime)s %(process)d %(levelname)s %(name)s:%(filename)s:%(lineno)d %(message)s"
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
 ]
 
 [tool.ruff]
 line-length = 119
 
 [tool.ruff.lint]
+# To prevent Ruff from removing `# noqa` for other linters as unused.
 external = [
-    "DUO",  # dlint
-    "H",    # Openstack/hacking
+  # Preview rules of flake8-bugbear which Ruff doesn't run by default
+  "B043",
+  "B901",
+  "B903",
+  "B909",
+  # Only flake8-bugbear implements
+  "B950",
+  "DUO",  # dlint
+  "H",    # Openstack/hacking
 ]
 select = [
-    "ALL",
-    # Reason: Google styleguide changes from `rather than imperative` to `or imperative` and PEP 257 says `prescribes as command`:
-    # - styleguide/pyguide.md at 3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2 · google/styleguide
-    #   https://github.com/google/styleguide/blob/3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2/pyguide.md?plain=1#L2072-L2077
-    # - Project import generated by Copybara. · google/styleguide@ec302b3
-    #   https://github.com/google/styleguide/commit/ec302b363edada1d696c476dcaf69f310755f823#diff-e1f2a5c0feebbf5a01e735ab87d79b4bec2e684f40a67d37d1b69ffa0397b60eL1985
-    # - PEP 257 – Docstring Conventions | peps.python.org
-    #   https://peps.python.org/pep-0257/#one-line-docstrings
-    # - Does Ruff support NumPy- or Google-style docstrings? | FAQ | Ruff
-    #   https://docs.astral.sh/ruff/faq/
-    "D401",    # First line should be in imperative mood
+  "ALL",
+  # Reason: Google styleguide changes from `rather than imperative` to `or imperative` and PEP 257 says `prescribes as command`:
+  # - styleguide/pyguide.md at 3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2 · google/styleguide
+  #   https://github.com/google/styleguide/blob/3c5c895c68bfb108cd5d936937dc36e2dfbdbcc2/pyguide.md?plain=1#L2072-L2077
+  # - Project import generated by Copybara. · google/styleguide@ec302b3
+  #   https://github.com/google/styleguide/commit/ec302b363edada1d696c476dcaf69f310755f823#diff-e1f2a5c0feebbf5a01e735ab87d79b4bec2e684f40a67d37d1b69ffa0397b60eL1985
+  # - PEP 257 – Docstring Conventions | peps.python.org
+  #   https://peps.python.org/pep-0257/#one-line-docstrings
+  # - Does Ruff support NumPy- or Google-style docstrings? | FAQ | Ruff
+  #   https://docs.astral.sh/ruff/faq/
+  "D401",    # First line should be in imperative mood
 ]
 ignore = [
-    # lint.pydocstyle
-    # Reason: Docstring may be missed since docstring-min-length is set.
-    "D101",    # Missing docstring in public class
-    "D102",    # Missing docstring in public method
-    "D103",    # Missing docstring in public function
-    "D105",    # Missing docstring in magic method
-    "D106",    # Missing docstring in public nested class
-    "D107",    # Missing docstring in __init__
-    # Reason: First line may ends with function signature for expression.
-    "D402",    # First line should not be the function’s “signature”
-    # Reason: First line may ends with ":" for expression.
-    "D415",    # First line should end with a period, question mark, or exclamation point
-    # Reason: `Line too long` is checked by flake8-bugbear.
-    "E501",    # Line too long ({width} > {limit})
+  # lint.pydocstyle
+  # Reason: Docstring may be missed since docstring-min-length is set.
+  "D101",    # Missing docstring in public class
+  "D102",    # Missing docstring in public method
+  "D103",    # Missing docstring in public function
+  "D105",    # Missing docstring in magic method
+  "D106",    # Missing docstring in public nested class
+  "D107",    # Missing docstring in __init__
+  # Reason: First line may ends with function signature for expression.
+  "D402",    # First line should not be the function’s “signature”
+  # Reason: First line may ends with ":" for expression.
+  "D415",    # First line should end with a period, question mark, or exclamation point
+  # Reason: `Line too long` is checked by flake8-bugbear.
+  "E501",    # Line too long ({width} > {limit})
 ]
 unfixable = [
-    # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
-    #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
-    "PLC1901",
-    # To handle mypy's bug in case when use Pydantic custom data type.
-    "SIM108",  # Use ternary operator `extra_context = {} if extra_context is None else request.param` instead of `if`-`else`-block
+  # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
+  #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
+  "PLC1901",
+  # To handle mypy's bug in case when use Pydantic custom data type.
+  "SIM108",  # Use ternary operator `extra_context = {} if extra_context is None else request.param` instead of `if`-`else`-block
 ]
 
 [tool.ruff.lint.isort]
@@ -183,6 +204,16 @@ force-single-line = true
 # The default value: 10 is too loose,
 # 5 is as same as the default value of Radon for A rank that we use without any problems for a decade.
 max-complexity = 5
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = [
+  # Reason: SQLAlchemy calls the method decorated by declared_attr with the class, not the instance:
+  # - ORM Mapping API — SQLAlchemy 2.0 Documentation
+  #   https://docs.sqlalchemy.org/en/20/orm/mapping_api.html#sqlalchemy.orm.declared_attr
+  # - Settings | Ruff
+  #   https://docs.astral.sh/ruff/settings/#lint_pep8-naming_classmethod-decorators
+  "sqlalchemy.orm.declared_attr",
+]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]

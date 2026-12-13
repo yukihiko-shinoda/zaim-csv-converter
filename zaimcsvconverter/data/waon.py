@@ -1,7 +1,7 @@
 # Copyright (c) 2018 Yukihiko Shinoda
 """WAON CSV Data model."""
 
-from enum import Enum
+from enum import StrEnum
 
 from pydantic.dataclasses import dataclass
 from pydantictypes.kanji_yen_string_to_int import StrictKanjiYenStringToInt
@@ -10,7 +10,7 @@ from pydantictypes.string_to_datetime import StringSlashToDateTime
 from zaimcsvconverter.first_form_normalizer import CsvRowData
 
 
-class UseKind(str, Enum):
+class UseKind(StrEnum):
     """This class implements constant of user kind in WAON CSV."""
 
     PAYMENT = "支払"
@@ -22,12 +22,8 @@ class UseKind(str, Enum):
     TRANSFER_WAON_UPLOAD = "WAON移行（アップロード）"  # noqa: RUF001
     TRANSFER_WAON_DOWNLOAD = "WAON移行（ダウンロード）"  # noqa: RUF001
 
-    # Reason: Python 3.11 displays not string of value but name of value. pylint: disable=useless-parent-delegation
-    def __str__(self) -> str:
-        return super().__str__()
 
-
-class ChargeKind(str, Enum):
+class ChargeKind(StrEnum):
     """This class implements constant of charge kind in WAON CSV."""
 
     BANK_ACCOUNT = "銀行口座"
@@ -36,10 +32,6 @@ class ChargeKind(str, Enum):
     CREDIT_CARD = "クレジット"
     DOWNLOAD_VALUE = "バリューダウンロード"
     NULL = "-"
-
-    # Reason: Python 3.11 displays not string of value but name of value. pylint: disable=useless-parent-delegation
-    def __str__(self) -> str:
-        return super().__str__()
 
 
 # Reason: Model. pylint: disable=too-few-public-methods
