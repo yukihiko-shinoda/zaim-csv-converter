@@ -1,6 +1,5 @@
 [dependency-groups]
 dev = [
-    "exceptiongroup; python_version <= '3.10'",
     "factory_boy",
     "fixturefilehandler",
     "invokelint[basic]>=0.23.0",
@@ -9,14 +8,13 @@ dev = [
     "pytest-resource-path",
     "pyvelocity",
     "returns",
-    "typing-extensions; python_version <= '3.10'",
 ]
 
 [project]
 name = "zaimcsvconverter"
 version = "0.1.0"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {file = "LICENSE"}
 authors = [
     {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
@@ -25,8 +23,8 @@ maintainers = [
     {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 dependencies = [
-    # To collect error when validate input record
-    "errorcollector",
+    # To collect error when validate input record, and to report them as ExceptionGroup
+    "errorcollector>=2.0.0",
     # To read Kami CSV
     "godslayer",
     # To generate table name by model class name
