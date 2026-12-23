@@ -2,7 +2,7 @@
 dev = [
   "factory_boy",
   "fixturefilehandler",
-  "invokelint[basic]>=0.23.0",
+  "invokelint[basic]>=0.24.0",
   # Currently, migration steps is difficult
   "pydantic>=2.14.4",
   "pytest-resource-path",

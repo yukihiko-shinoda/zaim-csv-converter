@@ -610,7 +610,7 @@ wheels = [
 
 [[package]]
 name = "invokelint"
-version = "0.23.0"
+version = "0.24.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -618,9 +618,9 @@ dependencies = [
     { name = "packagediscovery" },
     { name = "types-invoke" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/84/c4/4ff0d6f7169d6a1be95eea719331c09fdcaa69bf25560b733bc10307d9b8/invokelint-0.23.0.tar.gz", hash = "sha256:ef04299aac45b88624503e91d685101f68a3ca69678b3cdcd140ec94e747944a", size = 30491, upload-time = "2026-10-31T13:01:40.687Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/97/80080986186bf9becac9bcc677d00571e38115ffabe3e5d58ff174fd997a/invokelint-0.24.0.tar.gz", hash = "sha256:a3fef5996ffc1f0813ea61b101a28bf1c5f14a12bf4938e240621b038bd7023f", size = 30753, upload-time = "2026-12-20T10:29:47.684Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/55/79/c827df1f6c58f087a20dc9414c50f1453615210fcf5293f7e546e8e47429/invokelint-0.23.0-py3-none-any.whl", hash = "sha256:1d30219cd7f07a9fa8f0a9029812538ca559853df84b8bd7c5a01fa9644820a9", size = 17692, upload-time = "2026-10-31T13:01:39.551Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/76/5595c9805fac37e76f75fd9de86012b6ae03e5158422e57f3984cff5cfef/invokelint-0.24.0-py3-none-any.whl", hash = "sha256:7b245fd0db538ca8992c29abf4a90e126f4c5cac1e2d3932d7af2a4366723616", size = 17671, upload-time = "2026-12-20T10:29:46.681Z" },
 ]
 
 [package.optional-dependencies]
@@ -1791,7 +1791,7 @@ requires-dist = [
 dev = [
     { name = "factory-boy" },
     { name = "fixturefilehandler" },
-    { name = "invokelint", extras = ["basic"], specifier = ">=0.23.0" },
+    { name = "invokelint", extras = ["basic"], specifier = ">=0.24.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pytest-resource-path" },
     { name = "pyvelocity" },
