@@ -1369,16 +1369,16 @@ wheels = [
 
 [[package]]
 name = "pyvelocity"
-version = "0.9.2"
+version = "0.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
     { name = "packagediscovery" },
     { name = "tomli" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a6/0a/1fe131ab454bd406cc97c25189e0be507043c9404416ece6015bc86de63f/pyvelocity-0.9.2.tar.gz", hash = "sha256:2d51cff22cc38d42b2a9fad8fd765bff7af9cb826d68a50a310c8ed4f9b861e7", size = 28422, upload-time = "2026-12-13T08:47:40.831Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a2/e2/1da326e53042c25d68da940ec92ed2ced08929c997f6bb91541c189f5f5d/pyvelocity-0.11.0.tar.gz", hash = "sha256:5d737a44ae98bf82828495d741c4e54512ce5df179cb00ce0e1e07bff4e04411", size = 31735, upload-time = "2026-12-14T02:51:16.155Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d4/d0/3bd5da1443dd0d3d81f915f280ad384edab79851f381569d052e36ed82a2/pyvelocity-0.9.2-py3-none-any.whl", hash = "sha256:b7bdeeec3a035188aeadf242a061b40834ddb504ce5d8537b35bd502a37a402b", size = 40058, upload-time = "2026-12-13T08:47:40.01Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/a5/18db6a00d629b1545bee17795dd98782a06cca0cef6cc36a0d241deed9d4/pyvelocity-0.11.0-py3-none-any.whl", hash = "sha256:a58013562398910d1e15af511018da80d3d5e748116e8ade203a449dff82d42a", size = 42831, upload-time = "2026-12-14T02:51:15.275Z" },
 ]
 
 [[package]]
