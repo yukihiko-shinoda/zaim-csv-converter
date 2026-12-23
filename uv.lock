@@ -1357,14 +1357,14 @@ wheels = [
 
 [[package]]
 name = "pytest-resource-path"
-version = "1.5.0"
+version = "1.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/06/d3a7713221cb29fb49c1d003d7690d686a59820abebd27bd76a5d1e63a02/pytest_resource_path-1.5.0.tar.gz", hash = "sha256:f56a37370a0f01cd9a5794d361c24e7aa1c033a69260870d9f46b263624527c9", size = 13018, upload-time = "2026-05-17T07:27:25.789Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/ee/7082927820843e12ca1e3887148ae30711949b4b4fed5cdfc3daffeff3da/pytest_resource_path-1.6.0.tar.gz", hash = "sha256:9503efed7bc1a70e224386bb0c2bdfc0df83ce136e35406910a64864c7ec159b", size = 13067, upload-time = "2026-12-19T10:02:59.45Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/da/a6/663739a752f6bb012a7cd9277d96c811acd02b81255dab514910e859c82d/pytest_resource_path-1.5.0-py3-none-any.whl", hash = "sha256:7f9f3a9a4b6a1fbc89cffb466b4695d43d2244b3f39aefc135187466c333d953", size = 9460, upload-time = "2026-05-17T07:27:24.368Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/c9/03b199e005108b5d95d2801315875ae5e0328fcfc5919f73287ae963f3c0/pytest_resource_path-1.6.0-py3-none-any.whl", hash = "sha256:45399778a2ae3935fa606c91d6b5cebfa5e466daa9887319614221c167cd5cd2", size = 9875, upload-time = "2026-12-19T10:02:58.565Z" },
 ]
 
 [[package]]
