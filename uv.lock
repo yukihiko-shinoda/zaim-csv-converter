@@ -1284,14 +1284,14 @@ wheels = [
 
 [[package]]
 name = "pydantictypes"
-version = "1.3.1"
+version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/aa/a0/0bc11eb66f05cce500b84a00110d53bc85fb26022ada3b690256b605575c/pydantictypes-1.3.1.tar.gz", hash = "sha256:31ee28ee6b281a3c119db4ad0187992f2735296e5b764a7844a95a81045697a4", size = 22175, upload-time = "2026-05-18T15:30:59.806Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6d/f0/fbdfc43cc44cbc28d1c9d2b9fb763027a8138acf1105d2b1f041d8ebbab7/pydantictypes-1.4.0.tar.gz", hash = "sha256:ddd712555ceecefcfa23790cf12b180ab32bd453ba2aa36742631c64776c5ef6", size = 22467, upload-time = "2026-12-19T09:22:34.51Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/d4/f209df2368db205bbfb76c6756734fc7f885fc8143230ac76be19b67b0a6/pydantictypes-1.3.1-py3-none-any.whl", hash = "sha256:542c2a605a837015daab5317674974bce5c6950842d06082238aa01ea5f40671", size = 23650, upload-time = "2026-05-18T15:30:58.357Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/a3/1c20e15cb619140775e0e76bea8bf922c51e6ea150a90ee5711502d1681e/pydantictypes-1.4.0-py3-none-any.whl", hash = "sha256:4bd30d941d7bcca347f117f256b7671eed2cb5b381a2b78380d8321a6e4f227c", size = 24739, upload-time = "2026-12-19T09:22:33.756Z" },
 ]
 
 [[package]]
