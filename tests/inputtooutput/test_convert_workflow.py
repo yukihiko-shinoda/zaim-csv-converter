@@ -1,6 +1,7 @@
 # Copyright (c) 2018 Yukihiko Shinoda
 """Tests for input_csv.py."""
 
+import csv
 from pathlib import Path
 from typing import TYPE_CHECKING
 from typing import Any
@@ -9,6 +10,7 @@ import pytest
 
 from tests.testlibraries.instance_resource import InstanceResource
 from zaimcsvconverter.accounts.enum import Account
+from zaimcsvconverter.csvconverter.csv_to_csv_converter import CsvToCsvConverter
 from zaimcsvconverter.exceptions import InvalidCellError
 from zaimcsvconverter.exceptions.invalid_input_csv_error import InvalidInputCsvError
 from zaimcsvconverter.first_form_normalizer import FirstFormNormalizer
@@ -57,6 +59,37 @@ class TestConvertWorkflow:
             "Please check property AccountCsvConverter.list_undefined_store."
         )
         self.assert_data_source(data_source)
+
+    @staticmethod
+    @pytest.mark.usefixtures("_yaml_config_load", "database_session_basic_store_waon")
+    def test_exports_valid_rows_after_validation_errors(tmp_path: Path) -> None:
+        """Report malformed rows and keep converting later transactions."""
+        source = tmp_path / "waon.csv"
+        output = tmp_path / "output"
+        output.mkdir()
+        header = [
+            "取引年月日",
+            "利用店舗",
+            "利用金額（税込）",  # noqa: RUF001
+            "利用区分",
+            "チャージ区分",
+        ]
+        with source.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(header)
+            for day, amount in enumerate(("100円", "invalid", "300円", "invalid", "500円"), start=1):
+                writer.writerow([f"2026/12/{day:02}", "板橋前野町", amount, "支払", "-"])
+
+        with pytest.raises(InvalidInputCsvError) as error:
+            CsvToCsvConverter(source, output).execute()
+        with (output / source.name).open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        assert [(row["日付"], row["支出"]) for row in rows] == [
+            ("2026-12-01", "100"),
+            ("2026-12-03", "300"),
+            ("2026-12-05", "500"),
+        ]
+        assert sorted(error.value.data_source.dictionary_invalid_record) == [1, 3]
 
     def assert_data_source(self, data_source: Csv[Any, Any]) -> None:
         assert data_source.is_invalid
