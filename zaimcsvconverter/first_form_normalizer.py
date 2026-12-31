@@ -37,7 +37,7 @@ class FirstFormNormalizer(Generic[T]):
         return map(self.normalize_row_data, self._read_rows())
 
     def _read_rows(self) -> Generator[list[str], None, None]:
-        iterator = self.god_slayer.__iter__()
+        iterator = iter(self.god_slayer)
         while True:
             try:
                 list_input_row_standard_type_value = next(iterator)

@@ -67,13 +67,8 @@ class TestConvertWorkflow:
         source = tmp_path / "waon.csv"
         output = tmp_path / "output"
         output.mkdir()
-        header = [
-            "取引年月日",
-            "利用店舗",
-            "利用金額（税込）",  # noqa: RUF001
-            "利用区分",
-            "チャージ区分",
-        ]
+        header = Account.WAON.value.god_slayer_factory.header
+        assert header is not None
         with source.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream)
             writer.writerow(header)
