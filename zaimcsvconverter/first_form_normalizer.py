@@ -2,6 +2,7 @@
 """Generator to iterate CSV row data as model instance."""
 
 from collections.abc import Generator
+from collections.abc import Iterator
 from logging import getLogger
 from pathlib import Path
 from typing import Generic
@@ -32,8 +33,11 @@ class FirstFormNormalizer(Generic[T]):
         self.input_row_data_class = input_row_data_class
         self.logger = getLogger(__name__)
 
-    def __iter__(self) -> Generator[T, None, None]:
-        iterator = self.god_slayer.__iter__()
+    def __iter__(self) -> Iterator[T]:
+        return map(self.normalize_row_data, self._read_rows())
+
+    def _read_rows(self) -> Generator[list[str], None, None]:
+        iterator = iter(self.god_slayer)
         while True:
             try:
                 list_input_row_standard_type_value = next(iterator)
@@ -42,7 +46,7 @@ class FirstFormNormalizer(Generic[T]):
                 raise
             except StopIteration:
                 break
-            yield self.normalize_row_data(list_input_row_standard_type_value)
+            yield list_input_row_standard_type_value
 
     def normalize_row_data(self, list_input_row_standard_type_value: list[str]) -> T:
         """Convert list of input row data to model instance."""

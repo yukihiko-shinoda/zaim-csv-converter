@@ -24,6 +24,7 @@ from zaimcsvconverter.inputtooutput.datasources.csvfile.records import TypeVarIn
 
 if TYPE_CHECKING:
     from collections.abc import Generator
+    from collections.abc import Iterator
 
     from zaimcsvconverter.first_form_normalizer import FirstFormNormalizer
     from zaimcsvconverter.inputtooutput.datasources.csvfile.csv_record_processor import CsvRecordProcessor
@@ -57,7 +58,7 @@ class Csv(DataSource, Generic[TypeVarInputRow, TypeVarInputRowData]):
                 break
             yield from self.convert_to_record(input_record_data)
 
-    def try_to_iterate(self, iterator: Generator[TypeVarInputRowData, None, None]) -> TypeVarInputRowData:
+    def try_to_iterate(self, iterator: Iterator[TypeVarInputRowData]) -> TypeVarInputRowData:
         """Try to iterate CSV row data."""
         try:
             return next(iterator)
